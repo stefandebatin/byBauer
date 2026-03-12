@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>myBauer – Customer Journey Map</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F8F9FA;
+    --surface: #EDF1F5;
+    --surface2: #FFFFFF;
+    --bauer-blue: #003366;
+    --bauer-blue-light: #004d99;
+    --bauer-yellow: #FDB913;
+    --bauer-yellow-light: #FFC933;
+    --cream: #1A1A1A;
+    --pain: #c0392b;
+    --pain-light: #e74c3c;
+    --pain-bg: rgba(192,57,43,0.06);
+    --opportunity: #2d7a4f;
+    --opportunity-light: #27ae60;
+    --opportunity-bg: rgba(45,122,79,0.08);
+    --neutral: #5a6c7d;
+    --text: #555;
+    --text-dim: #999;
+    --border: rgba(0,0,0,0.08);
+    --label-w: 160px;
+    --col-w: 240px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* VIEW TOGGLE */
+  .view-toggle-wrapper {
+    background: linear-gradient(to right, var(--surface), var(--bg));
+    border-bottom: 1px solid var(--border);
+    padding: 20px 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .view-toggle {
+    display: inline-flex;
+    background: white;
+    border-radius: 12px;
+    padding: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .view-btn {
+    padding: 12px 32px;
+    border: none;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    color: var(--text);
+  }
+  .view-btn.active {
+    background: linear-gradient(135deg, var(--bauer-blue), var(--bauer-blue-light));
+    color: white;
+    box-shadow: 0 4px 12px rgba(0,51,102,0.3);
+  }
+  .view-btn:not(.active):hover {
+    background: var(--surface);
+  }
+
+  /* HEADER */
+  .header {
+    padding: 48px 40px 32px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    background: linear-gradient(to right, var(--surface), var(--bg));
+  }
+  .brand-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--bauer-blue);
+    margin-bottom: 10px;
+  }
+  .title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.1;
+  }
+  .title em { 
+    font-style: italic; 
+    color: var(--bauer-yellow-light);
+  }
+  .title .view-indicator {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 400;
+    margin-left: 12px;
+    letter-spacing: 1px;
+  }
+  .title .as-is-badge {
+    background: rgba(192,57,43,0.1);
+    color: var(--pain);
+  }
+  .title .to-be-badge {
+    background: rgba(45,122,79,0.1);
+    color: var(--opportunity);
+  }
+
+  /* SCROLLABLE AREA */
+  .scroll-area {
+    overflow-x: auto;
+    overflow-y: visible;
+  }
+  .grid-total {
+    min-width: calc(var(--label-w) + var(--col-w) * 5);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    gap: 28px;
+    padding: 16px 40px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .legend-dot {
+    width: 8px; 
+    height: 8px;
+    border-radius: 50%;
+  }
+  .dot-pain { background: var(--pain-light); }
+  .dot-opp { background: var(--opportunity-light); }
+  .dot-neutral { background: var(--bauer-yellow); }
+
+  /* PHASE HEADER ROW */
+  .phase-row {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+  .phase-label-cell {
+    width: var(--label-w);
+    min-width: var(--label-w);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    border-right: 1px solid var(--border);
+    position: sticky;
+    left: 0;
+    background: var(--bg);
+    z-index: 6;
+  }
+  .phase-label-cell span {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .phase-cell {
+    flex: 1 1 0;
+    min-width: var(--col-w);
+    padding: 16px 20px;
+    text-align: center;
+    border-right: 1px solid rgba(0,0,0,0.08);
+  }
+  .phase-cell.positive { 
+    border-top: 3px solid var(--bauer-yellow); 
+  }
+  .phase-cell.negative { 
+    border-top: 3px solid var(--pain-light); 
+  }
+  .phase-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--bauer-yellow);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .negative .phase-num { 
+    color: var(--pain-light); 
+    opacity: 0.6; 
+  }
+  .phase-name {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cream);
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+  .phase-desc {
+    font-size: 11px;
+    color: var(--text-dim);
+    line-height: 1.4;
+  }
+
+  /* EMOTION CURVE ROW */
+  .emotion-row {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .emotion-label {
+    width: var(--label-w);
+    min-width: var(--label-w);
+    padding: 20px 20px;
+    display: flex;
+    align-items: center;
+    border-right: 1px solid var(--border);
+    position: sticky;
+    left: 0;
+    background: var(--surface);
+    z-index: 3;
+  }
+  .emotion-label span {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .emotion-chart {
+    flex: 1 1 0;
+    min-width: calc(var(--col-w) * 5);
+    height: 120px;
+    position: relative;
+  }
+  .emotion-chart svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .ec-dot {
+    position: absolute;
+    width: 9px; 
+    height: 9px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.7);
+  }
+  .ec-dot.large { 
+    width: 11px; 
+    height: 11px; 
+  }
+  .ec-lbl {
+    position: absolute;
+    transform: translateX(-50%);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    z-index: 2;
+  }
+
+  /* GENERIC SWIMLANE ROW */
+  .swim-row {
+    display: flex;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+  }
+  .swim-label {
+    width: var(--label-w);
+    min-width: var(--label-w);
+    padding: 20px 20px;
+    display: flex;
+    align-items: flex-start;
+    padding-top: 24px;
+    border-right: 1px solid var(--border);
+    position: sticky;
+    left: 0;
+    z-index: 3;
+  }
+  .swim-label-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--bauer-blue);
+    letter-spacing: 0.5px;
+  }
+  .swim-cell {
+    flex: 1 1 0;
+    min-width: var(--col-w);
+    padding: 16px 14px;
+    border-right: 1px solid rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* CARD STYLES */
+  .card {
+    padding: 12px 14px;
+    border-radius: 8px;
+    border-left: 2px solid transparent;
+  }
+  .card-type {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  .card-text {
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: var(--text);
+  }
+  .card.positive {
+    background: rgba(253,185,19,0.08);
+    border-left-color: var(--bauer-yellow);
+  }
+  .card.positive .card-type { 
+    color: #D4A20F; 
+  }
+  .card.pain {
+    background: var(--pain-bg);
+    border-left-color: var(--pain);
+  }
+  .card.pain .card-type { 
+    color: #c0392b; 
+  }
+  .card.pain .card-text { 
+    color: #8B3A33; 
+  }
+  .card.opportunity {
+    background: var(--opportunity-bg);
+    border-left-color: var(--opportunity-light);
+  }
+  .card.opportunity .card-type { 
+    color: #2d7a4f; 
+  }
+  .card.opportunity .card-text { 
+    color: #1E6040; 
+  }
+
+  /* RECOMMENDATIONS SECTION */
+  .rec-section {
+    border-top: 2px solid var(--border);
+    padding: 48px 40px 60px;
+    background: linear-gradient(to bottom, var(--surface), var(--bg));
+    position: sticky;
+    left: 0;
+  }
+  .rec-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 36px;
+  }
+  .rec-section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.2;
+  }
+  .rec-section-title em { 
+    font-style: italic; 
+    color: var(--bauer-yellow-light); 
+  }
+  .rec-tagline {
+    font-size: 12px;
+    color: var(--text-dim);
+    text-align: right;
+    line-height: 1.7;
+  }
+  .rec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .rec-card {
+    background: var(--surface2);
+    border: 1px solid #E0E5EA;
+    border-radius: 10px;
+    padding: 24px;
+    position: relative;
+  }
+  .rec-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--bauer-yellow);
+    opacity: 0.2;
+    position: absolute;
+    top: 16px;
+    right: 20px;
+  }
+  .rec-tag {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #999;
+    margin-bottom: 8px;
+  }
+  .rec-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1A1A1A;
+    margin-bottom: 10px;
+    line-height: 1.35;
+  }
+  .rec-body {
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 14px;
+  }
+  .rec-impact {
+    font-size: 10px;
+    color: var(--opportunity-light);
+    letter-spacing: 0.5px;
+  }
+
+  /* FOOTER */
+  .footnote {
+    padding: 20px 40px;
+    border-top: 1px solid #E0E5EA;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #BBB;
+    letter-spacing: 1px;
+    position: sticky;
+    left: 0;
+    background: var(--bg);
+  }
+
+  /* Row backgrounds */
+  .swim-row:nth-child(odd) .swim-label { background: var(--bg); }
+  .swim-row:nth-child(even) .swim-label { background: var(--surface); }
+  .swim-row:nth-child(even) { background: var(--surface); }
+
+  /* Hide/show views */
+  .journey-view { display: none; }
+  .journey-view.active { display: block; }
+
+  @media (max-width: 900px) {
+    :root { --col-w: 200px; --label-w: 130px; }
+    .header { padding: 32px 24px 24px; }
+    .title { font-size: 28px; }
+    .rec-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- VIEW TOGGLE -->
+<div class="view-toggle-wrapper">
+  <div class="view-toggle">
+    <button class="view-btn active" onclick="switchView('as-is')">AS-IS: Aktueller Zustand</button>
+    <button class="view-btn" onclick="switchView('to-be')">TO-BE: Zukunftsvision</button>
+  </div>
+</div>
+
+<!-- AS-IS JOURNEY -->
+<div id="as-is-view" class="journey-view active">
+
+<!-- HEADER -->
+<div class="header">
+  <div>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+      <span class="brand-label" style="margin-bottom:0;">myBauer &middot; Ersatzteil-Shop</span>
+    </div>
+    <h1 class="title">
+      Customer Journey <em>Map</em><br>
+      Sales Funnel Analyse
+      <span class="view-indicator as-is-badge">AS-IS</span>
+    </h1>
+  </div>
+  <div style="display:flex;align-items:center;gap:32px;">
+    <div style="text-align:right;font-size:12px;color:var(--text-dim);line-height:1.8;">
+      CX Analyse &middot; Sales Funnel<br>
+      Aktueller Zustand + Pain Points<br>
+      März 2026
+    </div>
+    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRYVJDAAABZAAAAKGRVJDAAABZAAAAKGRVJDAAABZAAAAKGNYXJ0AAABJAAAADRR" alt="Bauer Logo" style="height:80px;opacity:0.9;">
+  </div>
+</div>
+
+<!-- SCROLLABLE AREA -->
+<div class="scroll-area">
+<div class="grid-total">
+
+<!-- LEGEND -->
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot dot-neutral"></div> Stärke / Positiv</div>
+  <div class="legend-item"><div class="legend-dot dot-pain"></div> Pain Point / Problem</div>
+  <div class="legend-item"><div class="legend-dot dot-opp"></div> Verbesserungspotenzial</div>
+</div>
+
+<!-- PHASE HEADER ROW -->
+<div class="phase-row">
+  <div class="phase-label-cell"><span>Phasen &rarr;</span></div>
+  <div class="phase-cell negative">
+    <div class="phase-num">01</div>
+    <div class="phase-name">Awareness</div>
+    <div class="phase-desc">Erste Berührungspunkte</div>
+  </div>
+  <div class="phase-cell negative">
+    <div class="phase-num">02</div>
+    <div class="phase-name">Consideration</div>
+    <div class="phase-desc">Produktsuche &amp; Planung</div>
+  </div>
+  <div class="phase-cell negative">
+    <div class="phase-num">03</div>
+    <div class="phase-name">Decision</div>
+    <div class="phase-desc">Preisanfrage &amp; Auswahl</div>
+  </div>
+  <div class="phase-cell negative">
+    <div class="phase-num">04</div>
+    <div class="phase-name">Purchase</div>
+    <div class="phase-desc">Bestellprozess</div>
+  </div>
+  <div class="phase-cell negative">
+    <div class="phase-num">05</div>
+    <div class="phase-name">Retention</div>
+    <div class="phase-desc">Nach dem Kauf</div>
+  </div>
+</div>
+
+<!-- EMOTION CURVE ROW -->
+<div class="emotion-row">
+  <div class="emotion-label"><span>Emotionale Kurve</span></div>
+  <div class="emotion-chart">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <line x1="240" y1="0" x2="240" y2="120" stroke="#FDB913" stroke-width="1" opacity="0.25"/>
+      <line x1="480" y1="0" x2="480" y2="120" stroke="#FDB913" stroke-width="1" opacity="0.25"/>
+      <line x1="720" y1="0" x2="720" y2="120" stroke="#FDB913" stroke-width="1" opacity="0.25"/>
+      <line x1="960" y1="0" x2="960" y2="120" stroke="#FDB913" stroke-width="1" opacity="0.25"/>
+      <line x1="0" y1="60" x2="1200" y2="60" stroke="#FDB913" stroke-width="1" stroke-dasharray="4,4" opacity="0.3"/>
+
+      <defs>
+        <linearGradient id="emotionGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#c0392b" stop-opacity="0.7"/>
+          <stop offset="25%" stop-color="#c0392b" stop-opacity="0.8"/>
+          <stop offset="50%" stop-color="#e74c3c" stop-opacity="0.85"/>
+          <stop offset="75%" stop-color="#c0392b" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#c0392b" stop-opacity="0.8"/>
+        </linearGradient>
+        <linearGradient id="fillGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c0392b" stop-opacity="0.15"/>
+          <stop offset="100%" stop-color="#c0392b" stop-opacity="0.02"/>
+        </linearGradient>
+      </defs>
+
+      <path d="M 0,70 C 80,80 160,85 240,88 C 320,92 400,95 480,98 C 560,102 640,104 720,106 C 800,108 880,108 960,107 C 1040,106 1120,105 1200,105 L 1200,120 L 0,120 Z"
+            fill="url(#fillGrad)" opacity="0.7"/>
+      <path d="M 0,70 C 80,80 160,85 240,88 C 320,92 400,95 480,98 C 560,102 640,104 720,106 C 800,108 880,108 960,107 C 1040,106 1120,105 1200,105"
+            fill="none" stroke="url(#emotionGrad)" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+
+    <div class="ec-dot" style="left:10%;top:58.3%;background:#c0392b;"></div>
+    <div class="ec-dot large" style="left:30%;top:73.3%;background:#c0392b;"></div>
+    <div class="ec-dot large" style="left:50%;top:81.7%;background:#e74c3c;"></div>
+    <div class="ec-dot large" style="left:70%;top:88.3%;background:#c0392b;"></div>
+    <div class="ec-dot" style="left:90%;top:87.5%;background:#c0392b;"></div>
+
+    <div class="ec-lbl" style="left:10%;top:45%;color:#c0392b;">Verwirrung</div>
+    <div class="ec-lbl" style="left:30%;top:60%;color:#c0392b;">Frustration</div>
+    <div class="ec-lbl" style="left:50%;top:68%;color:#e74c3c;">Keine Preise</div>
+    <div class="ec-lbl" style="left:70%;top:75%;color:#c0392b;">Wartezeit</div>
+    <div class="ec-lbl" style="left:90%;top:74%;color:#c0392b;">Unsicherheit</div>
+  </div>
+</div>
+
+<!-- ROW: TOUCHPOINTS -->
+<div class="swim-row">
+  <div class="swim-label"><div class="swim-label-text">Touchpoints</div></div>
+  <div class="swim-cell">
+    <div class="card pain">
+      <div class="card-type">Pain Point</div>
+      <div class="card-text">Webseite-Besuch, Produktkatalog (PDF), Niederlassung. Lückenhafter digitaler Katalog, PDF-Verweise statt integrierter Lösung</div>
+    </div>
+  </div>
+  <div class="swim-cell">
+    <div class="card pain">
+      <div class="card-type">Pain Point</div>
+      <div class="card-text">Flottenverwaltung, Wartungsplan, Konfigurator, Support/FAQ. Fehlende Gerätezuordnung, Konfigurator nicht integriert</div>
+    </div>
+  </div>
+  <div class="swim-cell">
+    <div class="card pain">
+      <div class="card-type">Pain Point</div>
+      <div class="card-text">Preisanfrage, Warenkorb, Verfügbarkeitscheck. Keine Preisanzeige für viele Kunden, unzuverlässige Verfügbarkeitsangaben</div>
+    </div>
+  </div>
+  <div class="swim-cell">
+    <div class="card pain">
+      <div class="card-type">Pain Point</div>
+      <div class="card-text">Checkout, Angebotserstellung, manuelle Prüfung. Kein automatischer Bestellprozess, nur Angebote statt Bestellungen</div>
+    </div>
+  </div>
+  <div class="swim-cell">
+    <div class="card pain">
+      <div class="card-type">Pain Point</div>
+      <div class="card-text">Lieferstatus, Wiederkauf, Support. Keine Transparenz, komplizierter Wiederkauf, geringe Kundenbindung</div>
+    </div>
+  </div>
+</div>
+
+<!-- ROW: USER THOUGHTS -->
+<div class="swim-row">
+  <div class="swim-label"><div class="swim-label-text">User Thoughts</div></div>
+  <div class="swim-cell">
+    <div class="card pain">
+      <div class="card-type">Frustration</div>
+      <div class="card-text">&bdquo;Wo finde ich passende Ersatzteile? Sind die Preise transparent? Kann ich online bestellen?&ldquo;</div>
+    </div>
+  </div>
+  <div class="swim-cell">
+    <div class="card pain">
+      <div class="card-type">Frustration</div>
+      <div class="card-text">&bdquo;Ist mein Gerät im System? Wann ist die nächste Wartung? Welches Werkzeug brauche ich?&ldquo;</div>
+    </div>
+  </div>
+  <div class="swim-cell">
+    <div class="card pain">
+      <div class="card-type">Frustration</div>
+      <div class="card-text">&bdquo;Warum sehe ich keine Preise? Ist das Teil verfügbar? Kann ich direkt bestellen?&ldquo;</div>
+    </div>
+  </div>
+  <div class="swim-cell">
+    <div class="card pain">
+      <div class="card-type">Abbruch</div>
+      <div class="card-text">&bdquo;Warum dauert das so lange? Ist meine Bestellung bestätigt? Wann wird geliefert?&ldquo;</div>
+    </div>
+  </div>
+  <div class="swim-cell">
+    <div class="card pain">
+      <div class="card-type">Frustration</div>
+      <div class="card-text">&bdquo;Wann kommt meine Lieferung? Wie bestelle ich wieder? Funktioniert das Teil?&ldquo;</div>
+    </div>
+  </div>
+</div>
+
+<!-- ROW: OPPORTUNITIES -->
+<div class="swim-row">
+  <div class="swim-label"><div class="swim-label-text">Opportunities</div></div>
+  <div class="swim-cell">
+    <div class="card opportunity">
+      <div class="card-type">Verbesserung</div>
+      <div class="card-text">Vollständiger digitaler Produktkatalog, intelligenter Produktfinder, transparente Preisgestaltung definieren</div>
+    </div>
+  </div>
+  <div class="swim-cell">
+    <div class="card opportunity">
+      <div class="card-type">Verbesserung</div>
+      <div class="card-text">Nahtlose Konfigurator-Integration, IOT-Daten für automatische Wartungshinweise, Chatbot für Produktberatung</div>
+    </div>
+  </div>
+  <div class="swim-cell">
+    <div class="card opportunity">
+      <div class="card-type">Verbesserung</div>
+      <div class="card-text">Automatisierte Preislogik einführen, Echtzeit-Verfügbarkeitssystem, Vertrauen in Datenbasis aufbauen</div>
+    </div>
+  </div>
+  <div class="swim-cell">
+    <div class="card opportunity">
+      <div class="card-type">Verbesserung</div>
+      <div class="card-text">Vollautomatischer Self-Service, Direktbestellung ohne Angebot, interne Prozesse digitalisieren, Vorbehalte abbauen</div>
+    </div>
+  </div>
+  <div class="swim-cell">
+    <div class="card opportunity">
+      <div class="card-type">Verbesserung</div>
+      <div class="card-text">Liefertracking implementieren, einfachen Wiederkauf-Prozess, proaktiver Kundenservice, Kundenbindungsprogramme</div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<!-- RECOMMENDATIONS -->
+<div class="rec-section">
+  <div class="rec-header">
+    <div class="rec-section-title">Empfehlungen für ein<br><em>nahtloses Kauferlebnis</em></div>
+    <div class="rec-tagline">Kernprobleme beheben und<br>digitale Service-Excellence<br>etablieren.</div>
+  </div>
+  <div class="rec-grid">
+    <div class="rec-card">
+      <div class="rec-num">1</div>
+      <div class="rec-tag">Automatisierung &middot; Self-Service</div>
+      <div class="rec-title">Vollautomatischer Bestellprozess</div>
+      <div class="rec-body">Direktbestellung ohne manuelle Prüfung. Automatische Preislogik für alle Kundengruppen. Sofortbestätigung statt Angebotserstellung. Interne Prozesse digitalisieren und Mitarbeiter-Akzeptanz sichern.</div>
+      <div class="rec-impact">&uarr; Conversion &middot; &darr; Bearbeitungszeit &middot; &darr; Ressourcenbindung</div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">2</div>
+      <div class="rec-tag">Datenqualität &middot; Vertrauen</div>
+      <div class="rec-title">Zuverlässige Datenbasis aufbauen</div>
+      <div class="rec-body">Vollständiger Produktkatalog mit allen Ersatzteilen. Echtzeit-Verfügbarkeitssystem implementieren. Transparente Preisanzeige für alle Nutzergruppen. Vertrauen in eigene Daten durch Datenqualitäts-Management.</div>
+      <div class="rec-impact">&uarr; Vertrauen &middot; &darr; Frustration &middot; &uarr; Self-Service Quote</div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">3</div>
+      <div class="rec-tag">Integration &middot; Omnichannel</div>
+      <div class="rec-title">Nahtlose Tool-Integration</div>
+      <div class="rec-body">Konfigurator direkt im Shop integrieren. IOT-Daten für automatische Wartungshinweise nutzen. Chatbot mit myBauer Knowledge Base verbinden. Alle Systeme nahtlos verknüpfen.</div>
+      <div class="rec-impact">&uarr; Nutzererlebnis &middot; &darr; Systemwechsel &middot; &uarr; Effizienz</div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">4</div>
+      <div class="rec-tag">UX Research &middot; Validierung</div>
+      <div class="rec-title">UX-Interviews durchführen</div>
+      <div class="rec-body">System wurde aus Hypothesen gebaut. Echte Nutzer-Bedürfnisse durch Interviews validieren. Pain Points priorisieren. Features mit Nutzern testen. Iterativ optimieren.</div>
+      <div class="rec-impact">&uarr; Produktpassung &middot; &darr; Fehlentwicklungen &middot; &uarr; Akzeptanz</div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">5</div>
+      <div class="rec-tag">Personalisierung &middot; CRM</div>
+      <div class="rec-title">Intelligenter Produktfinder</div>
+      <div class="rec-body">Problem-zu-Lösung Navigation implementieren. KI-gestützte Produktsuche. Personalisierte Empfehlungen basierend auf Geräteflotte. Chatbot für häufige Fragen und Produktberatung.</div>
+      <div class="rec-impact">&uarr; Findability &middot; &darr; Suchzeit &middot; &uarr; Cross-Sell</div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">6</div>
+      <div class="rec-tag">Service-Excellence &middot; Retention</div>
+      <div class="rec-title">Proaktive Kundenbindung</div>
+      <div class="rec-body">Liefertracking in Echtzeit. Automatische Wiederkauf-Vorschläge basierend auf Wartungsplänen. Proaktiver Kundenservice bei Problemen. Loyalitätsprogramm für Stammkunden etablieren.</div>
+      <div class="rec-impact">&uarr; Wiederkaufrate &middot; &uarr; Customer Lifetime Value &middot; &darr; Abwanderung</div>
+    </div>
+  </div>
+</div>
+
+<div class="footnote">
+  <span>myBauer Ersatzteil-Shop &middot; CX Analyse &middot; Sales Funnel</span>
+  <span>Aktueller Zustand &rarr; Empfehlungen &rarr; Zukunftsvision</span>
+</div>
+
+</div>
+<!-- END AS-IS JOURNEY -->
+
+<!-- TO-BE JOURNEY -->
+<div id="to-be-view" class="journey-view">
+
+<!-- HEADER -->
+<div class="header">
+  <div>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+      <span class="brand-label" style="margin-bottom:0;">myBauer &middot; Ersatzteil-Shop</span>
+    </div>
+    <h1 class="title">
+      Customer Journey <em>Map</em><br>
+      Zukunftsvision
+      <span class="view-indicator to-be-badge">TO-BE</span>
+    </h1>
+  </div>
+  <div style="display:flex;align-items:center;gap:32px;">
+    <div style="text-align:right;font-size:12px;color:var(--text-dim);line-height:1.8;">
+      CX Vision &middot; Service Excellence<br>
+      Haus der Applikationen<br>
+      März 2026
+    </div>
+    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRYVJDAAABZAAAAKGRVJDAAABZAAAAKGRVJDAAABZAAAAKGNYXJ0AAABJAAAADRR" alt="Bauer Logo" style="height:80px;opacity:0.9;">
+  </div>
+</div>
+
+<!-- SCROLLABLE AREA -->
+<div class="scroll-area">
+<div class="grid-total">
+
+<!-- LEGEND -->
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot dot-opp"></div> Opportunity / Mehrwert</div>
+  <div class="legend-item"><div class="legend-dot dot-neutral"></div> Innovation / Zukunft</div>
+</div>
+
+<!-- PHASE HEADER ROW -->
+<div class="phase-row">
+  <div class="phase-label-cell"><span>Phasen &rarr;</span></div>
+  <div class="phase-cell positive">
+    <div class="phase-num">01</div>
+    <div class="phase-name">Awareness</div>
+    <div class="phase-desc">Intelligente Navigation</div>
+  </div>
+  <div class="phase-cell positive">
+    <div class="phase-num">02</div>
+    <div class="phase-name">Consideration</div>
+    <div class="phase-desc">Proaktive Planung</div>
+  </div>
+  <div class="phase-cell positive">
+    <div class="phase-num">03</div>
+    <div class="phase-name">Decision</div>
+    <div class="phase-desc">Transparente Auswahl</div>
+  </div>
+  <div class="phase-cell positive">
+    <div class="phase-num">04</div>
+    <div class="phase-name">Purchase</div>
+    <div class="phase-desc">Automatischer Checkout</div>
+  </div>
+  <div class="phase-cell positive">
+    <div class="phase-num">05</div>
+    <div class="phase-name">Retention</div>
+    <div class="phase-desc">Service-Excellence</div>
+  </div>
+</div>
+
+<!-- EMOTION CURVE ROW -->
+<div class="emotion-row">
+  <div class="emotion-label"><span>Emotionale Kurve</span></div>
+  <div class="emotion-chart">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <line x1="240" y1="0" x2="240" y2="120" stroke="#FDB913" stroke-width="1" opacity="0.25"/>
+      <line x1="480" y1="0" x2="480" y2="120" stroke="#FDB913" stroke-width="1" opacity="0.25"/>
+      <line x1="720" y1="0" x2="720" y2="120" stroke="#FDB913" stroke-width="1" opacity="0.25"/>
+      <line x1="960" y1="0" x2="960" y2="120" stroke="#FDB913" stroke-width="1" opacity="0.25"/>
+      <line x1="0" y1="60" x2="1200" y2="60" stroke="#FDB913" stroke-width="1" stroke-dasharray="4,4" opacity="0.3"/>
+
+      <defs>
+        <linearGradient id="emotionGradPositive" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#27ae60" stop-opacity="0.7"/>
+          <stop offset="25%" stop-color="#2ecc71" stop-opacity="0.75"/>
+          <stop offset="50%" stop-color="#27ae60" stop-opacity="0.8"/>
+          <stop offset="75%" stop-color="#2ecc71" stop-opacity="0.75"/>
+          <stop offset="100%" stop-color="#27ae60" stop-opacity="0.8"/>
+        </linearGradient>
+        <linearGradient id="fillGradPositive" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#27ae60" stop-opacity="0.15"/>
+          <stop offset="100%" stop-color="#27ae60" stop-opacity="0.02"/>
+        </linearGradient>
+      </defs>
+
+      <path d="M 0,45 C 80,35 160,28 240,24 C 320,20 400,18 480,16 C 560,14 640,14 720,15 C 800,16 880,18 960,20 C 1040,22 1120,24 1200,25 L 1200,120 L 0,120 Z"
+            fill="url(#fillGradPositive)" opacity="0.7"/>
+      <path d="M 0,45 C 80,35 160,28 240,24 C 320,20 400,18 480,16 C 560,14 640,14 720,15 C 800,16 880,18 960,20 C 1040,22 1120,24 1200,25"
+            fill="none" stroke="url(#emotionGradPositive)" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+
+    <div class="ec-dot" style="left:10%;top:37.5%;background:#27ae60;"></div>
+    <div class="ec-dot large" style="left:30%;top:20%;background:#2ecc71;"></div>
+    <div class="ec-dot large" style="left:50%;top:13.3%;background:#27ae60;"></div>
+    <div class="ec-dot large" style="left:70%;top:16.7%;background:#2ecc71;"></div>
+    <div class="ec-dot" style="left:90%;top:20.8%;background:#27ae60;"></div>
+
+    <div class="ec-lbl" style="left:10%;top:23%;color:#27ae60;">Vertrauen</div>
+    <div class="ec-lbl" style="left:30%;top:6%;color:#2ecc71;">Begeisterung</div>
+    <div class="ec-lbl" style="left:50%;top:0;color:#27ae60;">Zufriedenheit</div>
+    <div class="ec-lbl" style="left:70%;top:3%;color:#2ecc71;">Effizienz</div>
+    <div class="ec-lbl" style="left:90%;top:7%;color:#27ae60;">Loyalität</div>
+  </div>
+</div>
+
+<!-- ROW: TOUCHPOINTS -->
+<div class="swim-row">
+  <div class="swim-label"><div class="swim-label-text">Touchpoints</div></div>
+  <div class="swim-cell">
+    <div class="card opportunity">
+      <div class="card-type">Opportunity</div>
+      <div class="card-text">Haus der Applikationen, intelligenter Produktfinder, Chatbot mit myBauer Knowledge Base, integrierter Konfigurator</div>
+    </div>
+  </div>
+  <div class="swim-cell">
+    <div class="card opportunity">
+      <div class="card-type">Opportunity</div>
+      <div class="card-text">Automatische IOT-Wartungshinweise, integriertes Planungstool (Fielddata), FSM-System, Geräte-Dashboard mit allen Infos</div>
+    </div>
+  </div>
+  <div class="swim-cell">
+    <div class="card opportunity">
+      <div class="card-type">Opportunity</div>
+      <div class="card-text">Transparente Preise für alle, Echtzeit-Verfügbarkeit, intelligente Empfehlungen, schneller Produktvergleich</div>
+    </div>
+  </div>
+  <div class="swim-cell">
+    <div class="card opportunity">
+      <div class="card-type">Opportunity</div>
+      <div class="card-text">1-Click Bestellung, automatischer Checkout ohne Prüfung, Sofortbestätigung, digitale Rechnung direkt verfügbar</div>
+    </div>
+  </div>
+  <div class="swim-cell">
+    <div class="card opportunity">
+      <div class="card-type">Opportunity</div>
+      <div class="card-text">Echtzeit-Tracking, automatische Nachbestellung basierend auf Wartungsplänen, proaktiver Support, Loyalitätsprogramm</div>
+    </div>
+  </div>
+</div>
+
+<!-- ROW: USER THOUGHTS -->
+<div class="swim-row">
+  <div class="swim-label"><div class="swim-label-text">User Thoughts</div></div>
+  <div class="swim-cell">
+    <div class="card positive">
+      <div class="card-type">Begeisterung</div>
+      <div class="card-text">&bdquo;Ich finde schnell was ich brauche. Die Preise sind transparent. Das System hilft mir aktiv.&ldquo;</div>
+    </div>
+  </div>
+  <div class="swim-cell">
+    <div class="card positive">
+      <div class="card-type">Begeisterung</div>
+      <div class="card-text">&bdquo;Mein Gerät meldet sich selbst. Ich sehe alle relevanten Infos. Wartung wird automatisch geplant.&ldquo;</div>
+    </div>
+  </div>
+  <div class="swim-cell">
+    <div class="card positive">
+      <div class="card-type">Zufriedenheit</div>
+      <div class="card-text">&bdquo;Ich sehe sofort alle Preise. Verfügbarkeit ist klar. Das System schlägt Alternativen vor.&ldquo;</div>
+    </div>
+  </div>
+  <div class="swim-cell">
+    <div class="card positive">
+      <div class="card-type">Effizienz</div>
+      <div class="card-text">&bdquo;Bestellung in Sekunden. Alles funktioniert automatisch. Ich habe volle Kontrolle.&ldquo;</div>
+    </div>
+  </div>
+  <div class="swim-cell">
+    <div class="card positive">
+      <div class="card-type">Loyalität</div>
+      <div class="card-text">&bdquo;Ich weiß immer wo meine Lieferung ist. Wiederkauf ist einfach. Support ist hervorragend.&ldquo;</div>
+    </div>
+  </div>
+</div>
+
+<!-- ROW: OPPORTUNITIES -->
+<div class="swim-row">
+  <div class="swim-label"><div class="swim-label-text">Strategische Vorteile</div></div>
+  <div class="swim-cell">
+    <div class="card opportunity">
+      <div class="card-type">Innovation</div>
+      <div class="card-text">360° Service-Ökosystem, Problem-zu-Lösung Navigation, KI-gestützte Produktsuche, nahtlose Tool-Integration</div>
+    </div>
+  </div>
+  <div class="swim-cell">
+    <div class="card opportunity">
+      <div class="card-type">Innovation</div>
+      <div class="card-text">Proaktive Wartungsplanung, Feldservice-Integration, Baustellenplanung mit Fielddata, Geräte- &amp; Fahrerbuchung</div>
+    </div>
+  </div>
+  <div class="swim-cell">
+    <div class="card opportunity">
+      <div class="card-type">Innovation</div>
+      <div class="card-text">Personalisierte Preislogik, vertrauenswürdige Datenbasis, Cross-Selling Potenzial, Gebrauchtmarkt-Integration</div>
+    </div>
+  </div>
+  <div class="swim-cell">
+    <div class="card opportunity">
+      <div class="card-type">Innovation</div>
+      <div class="card-text">Vollautomatisierter Self-Service, keine manuelle Prüfung nötig, schnelle Abwicklung, digitale Prozesse durchgängig</div>
+    </div>
+  </div>
+  <div class="swim-cell">
+    <div class="card opportunity">
+      <div class="card-type">Innovation</div>
+      <div class="card-text">Maximale Transparenz, Kundenbindung durch Mehrwert, Service-Excellence, Community-Building</div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<!-- RECOMMENDATIONS -->
+<div class="rec-section">
+  <div class="rec-header">
+    <div class="rec-section-title">Vision: Haus der <em>Applikationen</em></div>
+    <div class="rec-tagline">360° Service-Ökosystem<br>mit SAP Service Cloud<br>als technisches Fundament.</div>
+  </div>
+  <div class="rec-grid">
+    <div class="rec-card">
+      <div class="rec-num">1</div>
+      <div class="rec-tag">Service Excellence &middot; Integration</div>
+      <div class="rec-title">360° Service-Plattform etablieren</div>
+      <div class="rec-body">Zentrale Plattform für Ersatzteile, Wartung, FSM, Baustellenplanung und Gebrauchtmarkt. Alle Services nahtlos integriert. Ein Login für alle Funktionen. Ticketsystem im Hintergrund für Support, Wartung, Mängelhaftung und Trainings.</div>
+      <div class="rec-impact">&uarr; Customer Lifetime Value &middot; &uarr; Service-Qualität &middot; &darr; Systemwechsel</div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">2</div>
+      <div class="rec-tag">IOT &middot; Proaktiv &middot; Automation</div>
+      <div class="rec-title">IOT-gesteuerte Wartung</div>
+      <div class="rec-body">Geräte senden automatisch Wartungsbedarf. Intelligente Vorhersage von Verschleißteilen. Automatische Bestellvorschläge. Reduktion von Ausfallzeiten durch proaktive Wartung. Integration bestehender IOT-Portale.</div>
+      <div class="rec-impact">&uarr; Geräteverfügbarkeit &middot; &darr; Ausfallzeiten &middot; &uarr; Kundenzufriedenheit</div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">3</div>
+      <div class="rec-tag">KI &middot; Chatbot &middot; Personalisierung</div>
+      <div class="rec-title">Intelligente Problem-Lösung</div>
+      <div class="rec-body">Chatbot mit myBauer Knowledge Base für häufige Fragen. KI-gestützter Produktfinder führt vom Problem zur Lösung. Personalisierte Empfehlungen basierend auf Geräteflotte. Nahtlose Übergabe zu menschlichem Support bei Bedarf.</div>
+      <div class="rec-impact">&uarr; Findability &middot; &darr; Support-Anfragen &middot; &uarr; Self-Service Quote</div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">4</div>
+      <div class="rec-tag">FSM &middot; Fielddata &middot; Planung</div>
+      <div class="rec-title">Integriertes Baustellenmanagement</div>
+      <div class="rec-body">Planungstool für Baustellen (Fielddata) mit Geräte- und Fahrerbuchung. FSM-System für Außendienstkoordination. Automatische Zuordnung verfügbarer Ressourcen. Optimierte Auslastung und Einsatzplanung.</div>
+      <div class="rec-impact">&uarr; Auslastung &middot; &uarr; Planungseffizienz &middot; &darr; Koordinationsaufwand</div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">5</div>
+      <div class="rec-tag">Marketplace &middot; Circular Economy</div>
+      <div class="rec-title">Gebrauchtmarkt integrieren</div>
+      <div class="rec-body">Plattform für Gebrauchtgeräte und Werkzeuge. Zertifizierte geprüfte Maschinen. Trade-In Optionen für Kunden. Nachhaltigkeitsaspekt stärkt Marke. Zusätzliche Umsatzquelle erschließen.</div>
+      <div class="rec-impact">&uarr; Umsatz &middot; &uarr; Nachhaltigkeit &middot; &uarr; Kundenbindung</div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">6</div>
+      <div class="rec-tag">SAP Service Cloud &middot; Integration</div>
+      <div class="rec-title">SAP Service Cloud als Fundament</div>
+      <div class="rec-body">Zentrale Kundenakte mit 360° Sicht. Nahtlose Integration von E-Commerce, FSM, IOT und Ticketing. Automatisierte Workflows reduzieren manuelle Prozesse. Skalierbare Plattform für zukünftiges Wachstum. Sybit als Implementation Partner.</div>
+      <div class="rec-impact">&uarr; Prozesseffizienz &middot; &darr; Betriebskosten &middot; &uarr; Skalierbarkeit</div>
+    </div>
+  </div>
+</div>
+
+<div class="footnote">
+  <span>myBauer Ersatzteil-Shop &middot; Zukunftsvision &middot; Haus der Applikationen</span>
+  <span>Powered by Sybit &middot; SAP Service Cloud Implementation Partner</span>
+</div>
+
+</div>
+<!-- END TO-BE JOURNEY -->
+
+<script>
+function switchView(view) {
+  // Hide all views
+  document.querySelectorAll('.journey-view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+  
+  // Show selected view
+  document.getElementById(view + '-view').classList.add('active');
+  event.target.classList.add('active');
+  
+  // Scroll to top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
