@@ -529,10 +529,10 @@
 <!-- PHASE HEADER ROW -->
 <div class="phase-row">
   <div class="phase-label-cell"><span>Phasen &rarr;</span></div>
-  <div class="phase-cell negative">
+  <div class="phase-cell positive">
     <div class="phase-num">01</div>
     <div class="phase-name">Awareness</div>
-    <div class="phase-desc">Erste Berührungspunkte</div>
+    <div class="phase-desc">Flottenverwaltung &amp; Zuordnung</div>
   </div>
   <div class="phase-cell negative">
     <div class="phase-num">02</div>
@@ -569,33 +569,35 @@
 
       <defs>
         <linearGradient id="emotionGrad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#c0392b" stop-opacity="0.7"/>
-          <stop offset="25%" stop-color="#c0392b" stop-opacity="0.8"/>
+          <stop offset="0%" stop-color="#27ae60" stop-opacity="0.7"/>
+          <stop offset="20%" stop-color="#FDB913" stop-opacity="0.75"/>
+          <stop offset="35%" stop-color="#e67e22" stop-opacity="0.8"/>
           <stop offset="50%" stop-color="#e74c3c" stop-opacity="0.85"/>
           <stop offset="75%" stop-color="#c0392b" stop-opacity="0.9"/>
           <stop offset="100%" stop-color="#c0392b" stop-opacity="0.8"/>
         </linearGradient>
         <linearGradient id="fillGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#c0392b" stop-opacity="0.15"/>
+          <stop offset="0%" stop-color="#27ae60" stop-opacity="0.12"/>
+          <stop offset="50%" stop-color="#e74c3c" stop-opacity="0.08"/>
           <stop offset="100%" stop-color="#c0392b" stop-opacity="0.02"/>
         </linearGradient>
       </defs>
 
-      <path d="M 0,70 C 80,80 160,85 240,88 C 320,92 400,95 480,98 C 560,102 640,104 720,106 C 800,108 880,108 960,107 C 1040,106 1120,105 1200,105 L 1200,120 L 0,120 Z"
+      <path d="M 0,30 C 80,35 160,50 240,65 C 320,78 400,88 480,94 C 560,100 640,104 720,106 C 800,108 880,108 960,107 C 1040,106 1120,105 1200,105 L 1200,120 L 0,120 Z"
             fill="url(#fillGrad)" opacity="0.7"/>
-      <path d="M 0,70 C 80,80 160,85 240,88 C 320,92 400,95 480,98 C 560,102 640,104 720,106 C 800,108 880,108 960,107 C 1040,106 1120,105 1200,105"
+      <path d="M 0,30 C 80,35 160,50 240,65 C 320,78 400,88 480,94 C 560,100 640,104 720,106 C 800,108 880,108 960,107 C 1040,106 1120,105 1200,105"
             fill="none" stroke="url(#emotionGrad)" stroke-width="2.5" stroke-linecap="round"/>
     </svg>
 
-    <div class="ec-dot" style="left:10%;top:58.3%;background:#c0392b;"></div>
-    <div class="ec-dot large" style="left:30%;top:73.3%;background:#c0392b;"></div>
-    <div class="ec-dot large" style="left:50%;top:81.7%;background:#e74c3c;"></div>
+    <div class="ec-dot large" style="left:10%;top:25%;background:#27ae60;"></div>
+    <div class="ec-dot" style="left:30%;top:54.2%;background:#e67e22;"></div>
+    <div class="ec-dot large" style="left:50%;top:78.3%;background:#e74c3c;"></div>
     <div class="ec-dot large" style="left:70%;top:88.3%;background:#c0392b;"></div>
     <div class="ec-dot" style="left:90%;top:87.5%;background:#c0392b;"></div>
 
-    <div class="ec-lbl" style="left:10%;top:45%;color:#c0392b;">Verwirrung</div>
-    <div class="ec-lbl" style="left:30%;top:60%;color:#c0392b;">Frustration</div>
-    <div class="ec-lbl" style="left:50%;top:68%;color:#e74c3c;">Keine Preise</div>
+    <div class="ec-lbl" style="left:10%;top:10%;color:#27ae60;">Zufriedenheit</div>
+    <div class="ec-lbl" style="left:30%;top:41%;color:#e67e22;">Verwirrung</div>
+    <div class="ec-lbl" style="left:50%;top:65%;color:#e74c3c;">Keine Preise</div>
     <div class="ec-lbl" style="left:70%;top:75%;color:#c0392b;">Wartezeit</div>
     <div class="ec-lbl" style="left:90%;top:74%;color:#c0392b;">Unsicherheit</div>
   </div>
@@ -605,15 +607,15 @@
 <div class="swim-row">
   <div class="swim-label"><div class="swim-label-text">Touchpoints</div></div>
   <div class="swim-cell">
-    <div class="card pain">
-      <div class="card-type">Pain Point</div>
-      <div class="card-text">Webseite-Besuch, Produktkatalog (PDF), Niederlassung. Lückenhafter digitaler Katalog, PDF-Verweise statt integrierter Lösung</div>
+    <div class="card positive">
+      <div class="card-type">Stärke</div>
+      <div class="card-text">MyBauer Flottenbereich: Anlegen der eigenen Flotte funktioniert gut. Umfassende (wenn auch nicht immer konsistente) Zuordnung von Ersatz- und Verschleißteilen je Gerät/Werkzeug</div>
     </div>
   </div>
   <div class="swim-cell">
     <div class="card pain">
       <div class="card-type">Pain Point</div>
-      <div class="card-text">Flottenverwaltung, Wartungsplan, Konfigurator, Support/FAQ. Fehlende Gerätezuordnung, Konfigurator nicht integriert</div>
+      <div class="card-text">Lückenhafter digitaler Produktkatalog, PDF-Verweise statt integrierter Online-Lösung. Produktsuche unnötig komplex, fehlende Teile-Zuordnung. Konfigurator nicht integriert</div>
     </div>
   </div>
   <div class="swim-cell">
@@ -640,15 +642,15 @@
 <div class="swim-row">
   <div class="swim-label"><div class="swim-label-text">User Thoughts</div></div>
   <div class="swim-cell">
-    <div class="card pain">
-      <div class="card-type">Frustration</div>
-      <div class="card-text">&bdquo;Wo finde ich passende Ersatzteile? Sind die Preise transparent? Kann ich online bestellen?&ldquo;</div>
+    <div class="card positive">
+      <div class="card-type">Zufriedenheit</div>
+      <div class="card-text">&bdquo;Gut, ich kann meine Flotte anlegen und sehe die zugeordneten Ersatzteile. Das System kennt meine Geräte.&ldquo;</div>
     </div>
   </div>
   <div class="swim-cell">
     <div class="card pain">
       <div class="card-type">Frustration</div>
-      <div class="card-text">&bdquo;Ist mein Gerät im System? Wann ist die nächste Wartung? Welches Werkzeug brauche ich?&ldquo;</div>
+      <div class="card-text">&bdquo;Jetzt suche ich ein bestimmtes Teil – aber wo finde ich das? Die PDF-Kataloge helfen nicht weiter. Vieles ist nicht verfügbar oder nicht zugeordnet.&ldquo;</div>
     </div>
   </div>
   <div class="swim-cell">
@@ -675,15 +677,15 @@
 <div class="swim-row">
   <div class="swim-label"><div class="swim-label-text">Opportunities</div></div>
   <div class="swim-cell">
-    <div class="card opportunity">
-      <div class="card-type">Verbesserung</div>
-      <div class="card-text">Vollständiger digitaler Produktkatalog, intelligenter Produktfinder, transparente Preisgestaltung definieren</div>
+    <div class="card positive">
+      <div class="card-type">Stärke ausbauen</div>
+      <div class="card-text">Flottenbereich funktioniert bereits gut – als Fundament nutzen. Personalisierte Einstiegspunkte schaffen: Wartungshinweise, Empfehlungen basierend auf Geräteflotte, Bestellhistorie zeigen</div>
     </div>
   </div>
   <div class="swim-cell">
     <div class="card opportunity">
       <div class="card-type">Verbesserung</div>
-      <div class="card-text">Nahtlose Konfigurator-Integration, IOT-Daten für automatische Wartungshinweise, Chatbot für Produktberatung</div>
+      <div class="card-text">Vollständiger digitaler Produktkatalog statt PDF-Verweise. Intelligenter Produktfinder: vom Problem zur Lösung. Nahtlose Konfigurator-Integration. Chatbot für Produktberatung</div>
     </div>
   </div>
   <div class="swim-cell">
@@ -810,12 +812,12 @@
   <div class="phase-cell positive">
     <div class="phase-num">01</div>
     <div class="phase-name">Awareness</div>
-    <div class="phase-desc">Intelligente Navigation</div>
+    <div class="phase-desc">Personalisierter Einstieg</div>
   </div>
   <div class="phase-cell positive">
     <div class="phase-num">02</div>
     <div class="phase-name">Consideration</div>
-    <div class="phase-desc">Proaktive Planung</div>
+    <div class="phase-desc">Intelligente Produktsuche</div>
   </div>
   <div class="phase-cell positive">
     <div class="phase-num">03</div>
@@ -885,13 +887,13 @@
   <div class="swim-cell">
     <div class="card opportunity">
       <div class="card-type">Opportunity</div>
-      <div class="card-text">Haus der Applikationen, intelligenter Produktfinder, Chatbot mit myBauer Knowledge Base, integrierter Konfigurator</div>
+      <div class="card-text">Personalisierter myBauer-Einstieg: Eigene Flotte mit Wartungshistorie, individuelle Empfehlungen, automatische Wartungshinweise, Bestellhistorie und Favoriten</div>
     </div>
   </div>
   <div class="swim-cell">
     <div class="card opportunity">
       <div class="card-type">Opportunity</div>
-      <div class="card-text">Automatische IOT-Wartungshinweise, integriertes Planungstool (Fielddata), FSM-System, Geräte-Dashboard mit allen Infos</div>
+      <div class="card-text">Vollständiger digitaler Katalog, intelligenter Produktfinder (Problem → Lösung), Chatbot mit myBauer Knowledge Base, nahtlos integrierter Konfigurator</div>
     </div>
   </div>
   <div class="swim-cell">
@@ -920,13 +922,13 @@
   <div class="swim-cell">
     <div class="card positive">
       <div class="card-type">Begeisterung</div>
-      <div class="card-text">&bdquo;Ich finde schnell was ich brauche. Die Preise sind transparent. Das System hilft mir aktiv.&ldquo;</div>
+      <div class="card-text">&bdquo;Das System kennt meine Flotte und zeigt mir direkt relevante Wartungshinweise und passende Teile. Ich fühle mich verstanden.&ldquo;</div>
     </div>
   </div>
   <div class="swim-cell">
     <div class="card positive">
       <div class="card-type">Begeisterung</div>
-      <div class="card-text">&bdquo;Mein Gerät meldet sich selbst. Ich sehe alle relevanten Infos. Wartung wird automatisch geplant.&ldquo;</div>
+      <div class="card-text">&bdquo;Ich finde jedes Teil schnell. Der Chatbot hilft mir bei Fragen. Der Konfigurator ist direkt integriert – alles an einem Ort.&ldquo;</div>
     </div>
   </div>
   <div class="swim-cell">
@@ -955,13 +957,13 @@
   <div class="swim-cell">
     <div class="card opportunity">
       <div class="card-type">Innovation</div>
-      <div class="card-text">360° Service-Ökosystem, Problem-zu-Lösung Navigation, KI-gestützte Produktsuche, nahtlose Tool-Integration</div>
+      <div class="card-text">Personalisierte Nutzererfahrung auf Basis der Flotte, proaktive Wartungsvorschläge, Bestellhistorie und Favoriten, IOT-Integration für automatische Hinweise</div>
     </div>
   </div>
   <div class="swim-cell">
     <div class="card opportunity">
       <div class="card-type">Innovation</div>
-      <div class="card-text">Proaktive Wartungsplanung, Feldservice-Integration, Baustellenplanung mit Fielddata, Geräte- &amp; Fahrerbuchung</div>
+      <div class="card-text">Vollständiger Katalog, KI-gestützte Produktsuche, Problem-zu-Lösung Navigation, Chatbot-Beratung, nahtlose Konfigurator-Integration</div>
     </div>
   </div>
   <div class="swim-cell">
